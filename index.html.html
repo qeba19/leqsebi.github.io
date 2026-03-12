@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Poemas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-color: #d4af37;
+            --card-bg: #101010;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+       body {
+    /* Aquí añadimos el enlace de la imagen */
+    background-image: linear-gradient(rgba(238, 141, 141, 0.85), rgba(5, 5, 5, 0.85)), 
+                      url('https://upload.wikimedia.org/wikipedia/commons/0/0b/Sunset-at-Sea.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    
+    background-color: var(--bg-color);
+    color: #e0e0e0;
+    font-family: 'Lora', serif;
+}
+        /* TÍTULO COMO EN TU FOTO */
+        header { text-align: center; padding: 50px 0; }
+        header h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; color: var(--accent-color); letter-spacing: 4px; margin-bottom: 10px; }
+        header p { font-style: italic; color: #888; font-size: 1.1rem; }
+
+        /* GALERÍA PANORÁMICA */
+        .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 50px; 
+            padding: 50px; 
+            max-width: 1600px; 
+            margin: 0 auto; 
+        }
+
+        .poem-card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            overflow: hidden; 
+            cursor: pointer; 
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .poem-card:hover { transform: scale(1.02); border-color: var(--accent-color); }
+        .poem-card img { width: 100%; height: 400px; object-fit: cover; }
+        .card-info { padding: 30px; text-align: center; font-family: 'Cinzel', serif; font-size: 1.5rem; color: #fff; }
+
+        /* MODAL PANORÁMICO EXTREMO */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); z-index: 9999; align-items: center; justify-content: center; }
+        
+        .modal-content { 
+            background: #080808;
+            width: 98%; 
+            max-width: 2200px; 
+            height: 90vh; 
+            padding: 80px; 
+            border-radius: 30px; 
+            border: 1px solid #333;
+            position: relative;
+            display: flex; flex-direction: column;
+        }
+
+        #modal-title { font-family: 'Cinzel', serif; color: var(--accent-color); font-size: 3.5rem; text-align: center; margin-bottom: 50px; }
+        
+        .poem-scroll-area { overflow-y: auto; flex-grow: 1; text-align: center; padding: 20px; }
+        
+        #modal-text { 
+            font-size: 2rem; 
+            line-height: 2; 
+            color: #fff; 
+            white-space: pre-line;
+            max-width: 1800px; 
+            margin: 0 auto; 
+        }
+
+        .close-btn { position: absolute; top: 30px; right: 50px; color: var(--accent-color); font-size: 5rem; cursor: pointer; }
+
+        .poem-scroll-area::-webkit-scrollbar { width: 12px; }
+        .poem-scroll-area::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ლექსები</h1>
+        <p>ავტორი:გოჩიკო გოგოლაძე✍️</p>
+    </header>
+
+    <div class="gallery">
+        <div class="poem-card" onclick="openPoem('ჩემო საქართველო', 'იცოდეთ როცა მოვკვდები,<br>მე ერთ რაღაცას გავალებთ და რჩევას მოგცემთ კაცურსა,<br> არც ენასა და არც მიწას არ უღალატოდ ქართულსა, <br> თორემ დროს მტერი იხელთებს, და დაგივებენ ფეხქვეშ მართულსა. <br> ეს პატარა საქართველო, <br> დიდ ისტორიის მქონე, <br> ამ პატარა საქართველოს არც ძალააქვს და არც ღონე, <br> იმ ქვეყნადაც არ გავიგო, <br> სამშობლო რომ დააღონეთ <br> მეე ამ ქვეყნის ტკივილი მკლავს <br>როგორ მივცე სხვისა მიწა, <br> როგორ მივცე ტკბილი ენა<br> როგორ მივცე ცა და მიწა <br> ან ადრე როგორ წაგვართვეს მიწა, <br> ის ტაოკლარჯეთი რომ წაიბილწა. <br>ან აფხაზეთთი როგორ წაგვართვეს და თან აშალეს <br> ან ამხელა საქართველო სიდან და როგორ დაშალეს. <br> სამაჩაბლო სადღა არის ის როდისღა დავკარგეთ, <br>ბოდიშს გიხდით საქართველო, ეს რაები გაკადრეთ. <br> საქარველო წაბილწეს, საქართველო აშალეს. <br> საქართველო გათელეს, მაგრამ ვერა დაშალეს<br> ამის შემდეგ საქართველოს მიწა აღარ მოაკლდება, <br> ხოლო ამას ვინც გაბედავს ამ ხალხს ჩამოაკლდება<br>')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Flag_of_Georgia.svg" alt="Noche">
+            <div class="card-info">ჩემო საქართველო.</div>
+        </div>
+        <div class="poem-card" onclick="openPoem('მალე', 'მალე')">
+            <img src="https://img.freepik.com/free-vector/abstract-grunge-style-coming-soon-with-black-splatter_1017-26690.jpg?semt=ais_hybrid&w=740&q=80" alt="Mar">
+            <div class="card-info">ახალი ლექსი მალე.</div>
+        </div>
+    </div>
+
+    <div id="poem-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePoem()">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div class="poem-scroll-area">
+                <p id="modal-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPoem(t, text) {
+            document.getElementById('modal-title').innerText = t;
+            document.getElementById('modal-text').innerHTML = text;
+            document.getElementById('poem-modal').style.display = 'flex';
+        }
+        function closePoem() { document.getElementById('poem-modal').style.display = 'none'; }
+    </script>
+</body>
+</html>
